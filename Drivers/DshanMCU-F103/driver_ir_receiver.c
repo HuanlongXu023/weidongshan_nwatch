@@ -143,7 +143,7 @@ void RegisterQueueHandle(QueueHandle_t queueHandle)
 	}
 }
 
-
+ 
 static void DispatchKey(struct ir_data *pidata)
 {
 	BaseType_t xHigherPriorityTaskWoken = pdFALSE;
@@ -166,7 +166,7 @@ static void DispatchKey(struct ir_data *pidata)
 	
 #endif	
 }
-
+ 
 /**********************************************************************
  * 函数名称： IRReceiver_IRQTimes_Parse
  * 功能描述： 解析中断回调函数里记录的时间序列,得到的device和key放入环形缓冲区
@@ -274,7 +274,7 @@ static int isRepeatedKey(void)
 
 	return 1;
 }
-
+ 
 /**********************************************************************
  * 函数名称： IRReceiver_IRQ_Callback
  * 功能描述： 红外接收器的中断回调函数,记录中断时刻

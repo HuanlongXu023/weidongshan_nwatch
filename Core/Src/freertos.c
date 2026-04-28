@@ -93,13 +93,13 @@ const osThreadAttr_t defaultTask_attributes = {
 /* USER CODE BEGIN FunctionPrototypes */
 void GetI2C(void)
 {
-	/* 等待�?个互斥量 */
+	/* 等待�?个互斥量 */
 	xSemaphoreTake(g_xI2CMutex, portMAX_DELAY);
 }
 
 void PutI2C(void)
 {
-	/* 释放互斥�? */
+	/* 释放互斥�? */
 	xSemaphoreGive(g_xI2CMutex);
 }
 
@@ -194,18 +194,19 @@ void MX_FREERTOS_Init(void) {
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* 创建任务 */
-    extern void PlayMusic(void *params);
+  extern void PlayMusic(void *params);
 	extern void MPU6050_Task(void *params);
-
+ 
 	xTaskCreate(game1_task, "GameTask", 128, NULL, osPriorityNormal, NULL);
+  // 分别有 mpu6050 input platform_task 三个子任务(与父任务完全独立)
 	extern void car_game(void);
 	//car_game();
     //xTaskCreate(PlayMusic, "MusicTask", 128, NULL, osPriorityNormal, NULL);
 
-  /* 创建任务:�? */
+  /* 创建任务:�? */
   xLightTaskHandle = xTaskCreateStatic(Led_Test, "LightTask", 80, NULL, osPriorityNormal, g_pucStackOfLightTask, &g_TCBofLightTask);
 
-  /* 创建任务:�? */
+  /* 创建任务:�? */
   xColorTaskHandle = xTaskCreateStatic(ColorLED_Test, "ColorTask", 128, NULL, osPriorityNormal, g_pucStackOfColorTask, &g_TCBofColorTask);
 
   /* USER CODE END RTOS_THREADS */
@@ -255,7 +256,7 @@ void StartDefaultTask(void *argument)
 		{		
 			if (data == 0xa8) /* play */
 			{
-				/* 创建播放音乐的任�? */
+				/* 创建播放音乐的任�? */
 			  extern void PlayMusic(void *params);
 			  if (xSoundTaskHandle == NULL)
 			  {
@@ -272,7 +273,7 @@ void StartDefaultTask(void *argument)
 					  LCD_ClearLine(0, 0);
 					  LCD_PrintString(0, 0, "Suspend Task");
 					  vTaskSuspend(xSoundTaskHandle);
-					  PassiveBuzzer_Control(0); /* 停止蜂鸣�? */
+					  PassiveBuzzer_Control(0); /* 停止蜂鸣�? */
 					  bRunning = 0;
 				  }
 				  else
@@ -287,13 +288,13 @@ void StartDefaultTask(void *argument)
 			
 			else if (data == 0xa2) /* power */
 			{
-				/* 删除播放音乐的任�? */
+				/* 删除播放音乐的任�? */
 				if (xSoundTaskHandle != NULL)
 				{
 					LCD_ClearLine(0, 0);
 					LCD_PrintString(0, 0, "Delete Task");
 					vTaskDelete(xSoundTaskHandle);
-					PassiveBuzzer_Control(0); /* 停止蜂鸣�? */
+					PassiveBuzzer_Control(0); /* 停止蜂鸣�? */
 					xSoundTaskHandle = NULL;
 				}
 			}

@@ -158,7 +158,7 @@ void DebugMon_Handler(void)
 /* For the available peripheral interrupt handler names,                      */
 /* please refer to the startup file (startup_stm32f1xx.s).                    */
 /******************************************************************************/
-
+ 
 /**
   * @brief This function handles EXTI line[9:5] interrupts.
   */
@@ -172,7 +172,7 @@ void EXTI9_5_IRQHandler(void)
 
   /* USER CODE END EXTI9_5_IRQn 1 */
 }
-
+ 
 /**
   * @brief This function handles TIM4 global interrupt.
   */

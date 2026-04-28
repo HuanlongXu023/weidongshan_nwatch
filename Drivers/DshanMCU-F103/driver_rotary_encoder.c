@@ -123,7 +123,7 @@ static int RotaryEncoder_Get_S2(void)
         return 1;
 }
 
-
+ 
 /**********************************************************************
  * 函数名称： RotaryEncoder_IRQ_Callback
  * 功能描述： 旋转编码器的中断回调函数

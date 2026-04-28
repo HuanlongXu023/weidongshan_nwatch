@@ -1,0 +1,66 @@
+
+
+
+
+
+
+input_task
+    xqueueselectfromset
+    process ir rotary mpu  xqueuesend(g_xqueueplatform)
+
+platform_task
+    xqueuereceive(g_xqueuereceive)
+
+game1_task
+
+
+
+work_cb
+    workqueue_run
+        xqueuesend
+
+workfunc
+    xqueuereceive
+    mainpage_redraw
+    ui_........
+
+
+ui_func
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

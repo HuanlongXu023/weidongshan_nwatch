@@ -366,8 +366,7 @@ void MPU6050_Task(void *params)
 	//extern volatile int bInUsed;
 	extern void GetI2C(void);
 	extern void PutI2C(void);
-
-    
+     
     while (1)
     {    
 		/* 等待事件:bit0 */
@@ -400,7 +399,7 @@ void MPU6050_Task(void *params)
 		vTaskDelay(20);
 	}
 }
-
+ 
 /**********************************************************************
  * 函数名称： MPU6050_Callback
  * 功能描述： MPU6050中断回调函数,它会写事件组
@@ -421,3 +420,5 @@ void MPU6050_Callback(void)
 	
 	portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
+
+

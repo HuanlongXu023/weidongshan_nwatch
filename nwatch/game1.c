@@ -28,7 +28,7 @@
 
 #define NOINVERT	false
 #define INVERT		true
-
+ 
 #define sprintf_P  sprintf
 #define PSTR(a)  a
 
@@ -188,7 +188,7 @@ static void ProcessRotaryData(void)
 	
 	/* 读旋转编码器队列 */
 	xQueueReceive(g_xQueueRotary, &rdata, 0);
-			
+			 
 	/* 处理数据 */
 	/* 判断速度: 负数表示向左转动, 正数表示向右转动 */
 	if (rdata.speed < 0)
@@ -294,6 +294,7 @@ static void InputTask(void *params)
 			}			
 		}
 	}
+
 }
 
 /**********************************************************************
@@ -429,6 +430,7 @@ static bool btnLeft()
 	return false;
 }
 
+
 void game1_draw()
 {
 	bool gameEnded = ((score >= BLOCK_COUNT) || (lives == 255));
@@ -560,7 +562,7 @@ void game1_draw()
 	char buff[6];
 	sprintf_P(buff, PSTR("%u"), score);
 	draw_string(buff, false, 0, 0);
-
+ 
     // Draw lives
     if(lives != 255)
     {

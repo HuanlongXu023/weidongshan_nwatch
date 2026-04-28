@@ -1,0 +1,139 @@
+任务 挡球板 mpu 输入
+队列 红外遥控 旋转编码 mpu
+队列集 
+定时器 
+game1_task()
+{
+    初始化绘画系统 dht11 蜂鸣器
+---------------------------
+    创建dht11定时器 开启定时器
+-----------------------
+    创建挡球板队列
+
+    创建队列集  
+
+    队列句柄加入队列集
+--------------------------
+    创建 mpu 
+    输入任务(外部信号有输入的时候，处理外设上的数据 写入对应的队列当中，会唤醒platform_task)
+---------------------------
+    挡球板移动状态
+
+    小球位置和速度
+
+    砖块分配内存 初始化未击中状态
+-------------------------------
+    初始生命值 得分 挡球板位置
+
+    创建挡球板任务
+
+    while(1)
+    {
+        game1_draw()
+        绘制游戏画面
+        延时
+    }
+}
+
+game1_draw()
+{
+    判断游戏是否结束
+
+    移动小球
+
+    砖块碰撞检测（砖块 侧边墙壁 上下墙壁 挡球板）
+
+    绘制小球
+
+    first 砖块
+--------------------------------
+    绘制得分
+
+    绘制生命
+
+    游戏结束画面
+}
+
+HAL_GPIO_EXTI_IRQHandler
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    case GPIO_PIN_5:
+        MPU6050_Callback();
+    
+    case GPIO_PIN_10:
+        IRReceiver_IRQ_Callback();
+
+    case GPIO_PIN_12:
+        RotaryEncoder_IRQ_Callback();
+}
+
+MPU6050_Task
+    xEventGroupWaitBits
+    xqueuesend(g_xQueueMPU6050)
+
+static void InputTask(void *params)
+{
+    /* 读队列集, 得到有数据的队列句柄 */
+    xQueueHandle = xQueueSelectFromSet(g_xQueueSetInput, portMAX_DELAY);
+        ProcessIRData rotary_data mpu6050data
+            xqueuesend(g_xQueuePlatform)
+}
+
+platform_task
+{
+    板子坐标
+
+    接收命令的变量
+
+    while(1)
+    {
+        xqueuereceive(g_xQueuePlatform)
+
+        刷新板子区域
+
+        读取命令 
+
+        确定板子位置
+
+        判断是否下溢或超出右边界
+
+        保存坐标
+
+        更新
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
